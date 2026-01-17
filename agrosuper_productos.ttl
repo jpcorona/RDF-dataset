@@ -1,0 +1,328 @@
+@prefix agro: <http://agrosuper.cl/ontology#> .
+@prefix prod: <http://agrosuper.cl/productos#> .
+@prefix marca: <http://agrosuper.cl/marcas#> .
+@prefix cat: <http://agrosuper.cl/categorias#> .
+@prefix ing: <http://agrosuper.cl/ingredientes#> .
+@prefix planta: <http://agrosuper.cl/plantas#> .
+@prefix cert: <http://agrosuper.cl/certificaciones#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ========== MARCAS ==========
+marca:SuperPollo a agro:Marca ;
+    rdfs:label "Super Pollo"@es ;
+    agro:empresaMadre "Agrosuper S.A." ;
+    agro:añoFundacion "1955"^^xsd:gYear .
+
+marca:SuperCerdo a agro:Marca ;
+    rdfs:label "Super Cerdo"@es ;
+    agro:empresaMadre "Agrosuper S.A." ;
+    agro:añoFundacion "1955"^^xsd:gYear .
+
+marca:SuperSalmon a agro:Marca ;
+    rdfs:label "Super Salmón"@es ;
+    agro:empresaMadre "Agrosuper S.A." ;
+    agro:añoFundacion "2000"^^xsd:gYear .
+
+marca:Sopraval a agro:Marca ;
+    rdfs:label "Sopraval"@es ;
+    agro:empresaMadre "Agrosuper S.A." ;
+    agro:tipoProducto "Cecinas y Embutidos" .
+
+marca:Calaf a agro:Marca ;
+    rdfs:label "Calaf"@es ;
+    agro:empresaMadre "Agrosuper S.A." ;
+    agro:tipoProducto "Cecinas y Embutidos" .
+
+# ========== CATEGORÍAS ==========
+cat:Aves a agro:Categoria ;
+    rdfs:label "Aves"@es ;
+    agro:descripcion "Productos derivados de aves de corral" .
+
+cat:Cerdos a agro:Categoria ;
+    rdfs:label "Cerdos"@es ;
+    agro:descripcion "Productos derivados de cerdos" .
+
+cat:Salmones a agro:Categoria ;
+    rdfs:label "Salmones"@es ;
+    agro:descripcion "Productos derivados de salmón" .
+
+cat:Cecinas a agro:Categoria ;
+    rdfs:label "Cecinas y Embutidos"@es ;
+    agro:descripcion "Productos procesados de carne" .
+
+# ========== PLANTAS DE PRODUCCIÓN ==========
+planta:LosMuermos a agro:PlantaProduccion ;
+    rdfs:label "Planta Los Muermos"@es ;
+    agro:ubicacion "Los Muermos, Región de Los Lagos, Chile" ;
+    agro:latitud "-41.3950"^^xsd:decimal ;
+    agro:longitud "-73.4650"^^xsd:decimal ;
+    agro:tipoProduccion "Aves" ;
+    agro:capacidadAnual "350000"^^xsd:integer .
+
+planta:SanVicenteTT a agro:PlantaProduccion ;
+    rdfs:label "Planta San Vicente"@es ;
+    agro:ubicacion "San Vicente, Región del Maule, Chile" ;
+    agro:tipoProduccion "Cerdos" ;
+    agro:capacidadAnual "180000"^^xsd:integer .
+
+planta:Colbun a agro:PlantaProduccion ;
+    rdfs:label "Planta Colbún"@es ;
+    agro:ubicacion "Colbún, Región del Maule, Chile" ;
+    agro:tipoProduccion "Cecinas" ;
+    agro:capacidadAnual "50000"^^xsd:integer .
+
+planta:PuertoMontt a agro:PlantaProduccion ;
+    rdfs:label "Planta Puerto Montt"@es ;
+    agro:ubicacion "Puerto Montt, Región de Los Lagos, Chile" ;
+    agro:tipoProduccion "Salmones" ;
+    agro:capacidadAnual "120000"^^xsd:integer .
+
+# ========== CERTIFICACIONES ==========
+cert:ISO9001 a agro:Certificacion ;
+    rdfs:label "ISO 9001"@es ;
+    agro:descripcion "Sistema de Gestión de Calidad" ;
+    agro:organismo "ISO" .
+
+cert:HACCP a agro:Certificacion ;
+    rdfs:label "HACCP"@es ;
+    agro:descripcion "Análisis de Peligros y Puntos Críticos de Control" ;
+    agro:organismo "Codex Alimentarius" .
+
+cert:BRC a agro:Certificacion ;
+    rdfs:label "BRC Food"@es ;
+    agro:descripcion "Certificación de Seguridad Alimentaria" ;
+    agro:organismo "British Retail Consortium" .
+
+# ========== INGREDIENTES ==========
+ing:PolloFresco a agro:Ingrediente ;
+    rdfs:label "Pollo Fresco"@es ;
+    agro:origen "Nacional" ;
+    agro:wikidataID <http://www.wikidata.org/entity/Q780> .
+
+ing:CarneCerdo a agro:Ingrediente ;
+    rdfs:label "Carne de Cerdo"@es ;
+    agro:origen "Nacional" ;
+    agro:wikidataID <http://www.wikidata.org/entity/Q2266699> .
+
+ing:SalmonAtlantico a agro:Ingrediente ;
+    rdfs:label "Salmón Atlántico"@es ;
+    agro:origen "Chile" ;
+    agro:wikidataID <http://www.wikidata.org/entity/Q2522> .
+
+ing:Sal a agro:Ingrediente ;
+    rdfs:label "Sal"@es ;
+    agro:wikidataID <http://www.wikidata.org/entity/Q25326> .
+
+ing:Especias a agro:Ingrediente ;
+    rdfs:label "Especias"@es .
+
+# ========== PRODUCTOS SUPER POLLO ==========
+prod:SuperPollo_Entero a agro:ProductoAlimenticio ;
+    rdfs:label "Pollo Entero Super Pollo"@es ;
+    agro:perteneceAMarca marca:SuperPollo ;
+    agro:tieneCategoria cat:Aves ;
+    agro:codigoSKU "SP-001" ;
+    agro:peso "1800"^^xsd:decimal ;
+    agro:unidadPeso "gramos" ;
+    agro:precio "4990"^^xsd:decimal ;
+    agro:moneda "CLP" ;
+    agro:estado "activo" ;
+    agro:producidoEn planta:LosMuermos ;
+    agro:contieneIngrediente ing:PolloFresco ;
+    agro:tieneCertificacion cert:ISO9001, cert:HACCP ;
+    agro:disponibleEn [
+        a agro:Region ;
+        agro:pais "Chile" ;
+        agro:nombreRegion "Todas las regiones"
+    ] ;
+    agro:valorNutricional [
+        a agro:InformacionNutricional ;
+        agro:porcionReferencia "100"^^xsd:decimal ;
+        agro:unidadPorcion "gramos" ;
+        agro:calorias "165"^^xsd:decimal ;
+        agro:proteinas "31"^^xsd:decimal ;
+        agro:grasas "3.6"^^xsd:decimal ;
+        agro:carbohidratos "0"^^xsd:decimal ;
+        agro:sodio "82"^^xsd:decimal
+    ] .
+
+prod:SuperPollo_Pechuga a agro:ProductoAlimenticio ;
+    rdfs:label "Pechuga de Pollo Super Pollo"@es ;
+    agro:perteneceAMarca marca:SuperPollo ;
+    agro:tieneCategoria cat:Aves ;
+    agro:codigoSKU "SP-002" ;
+    agro:peso "1000"^^xsd:decimal ;
+    agro:unidadPeso "gramos" ;
+    agro:precio "5990"^^xsd:decimal ;
+    agro:moneda "CLP" ;
+    agro:estado "activo" ;
+    agro:producidoEn planta:LosMuermos ;
+    agro:contieneIngrediente ing:PolloFresco ;
+    agro:tieneCertificacion cert:ISO9001, cert:HACCP ;
+    agro:disponibleEn [
+        a agro:Region ;
+        agro:pais "Chile" ;
+        agro:nombreRegion "Todas las regiones"
+    ] ;
+    agro:valorNutricional [
+        a agro:InformacionNutricional ;
+        agro:porcionReferencia "100"^^xsd:decimal ;
+        agro:unidadPorcion "gramos" ;
+        agro:calorias "120"^^xsd:decimal ;
+        agro:proteinas "26"^^xsd:decimal ;
+        agro:grasas "1.2"^^xsd:decimal ;
+        agro:carbohidratos "0"^^xsd:decimal ;
+        agro:sodio "75"^^xsd:decimal
+    ] .
+
+# ========== PRODUCTOS SUPER CERDO ==========
+prod:SuperCerdo_Lomo a agro:ProductoAlimenticio ;
+    rdfs:label "Lomo de Cerdo Super Cerdo"@es ;
+    agro:perteneceAMarca marca:SuperCerdo ;
+    agro:tieneCategoria cat:Cerdos ;
+    agro:codigoSKU "SC-001" ;
+    agro:peso "1000"^^xsd:decimal ;
+    agro:unidadPeso "gramos" ;
+    agro:precio "8990"^^xsd:decimal ;
+    agro:moneda "CLP" ;
+    agro:estado "activo" ;
+    agro:producidoEn planta:SanVicenteTT ;
+    agro:contieneIngrediente ing:CarneCerdo ;
+    agro:tieneCertificacion cert:ISO9001, cert:HACCP, cert:BRC ;
+    agro:disponibleEn [
+        a agro:Region ;
+        agro:pais "Chile" ;
+        agro:nombreRegion "Todas las regiones"
+    ] ;
+    agro:valorNutricional [
+        a agro:InformacionNutricional ;
+        agro:porcionReferencia "100"^^xsd:decimal ;
+        agro:unidadPorcion "gramos" ;
+        agro:calorias "143"^^xsd:decimal ;
+        agro:proteinas "21"^^xsd:decimal ;
+        agro:grasas "6"^^xsd:decimal ;
+        agro:carbohidratos "0"^^xsd:decimal ;
+        agro:sodio "62"^^xsd:decimal
+    ] .
+
+prod:SuperCerdo_Costillar a agro:ProductoAlimenticio ;
+    rdfs:label "Costillar de Cerdo Super Cerdo"@es ;
+    agro:perteneceAMarca marca:SuperCerdo ;
+    agro:tieneCategoria cat:Cerdos ;
+    agro:codigoSKU "SC-002" ;
+    agro:peso "1500"^^xsd:decimal ;
+    agro:unidadPeso "gramos" ;
+    agro:precio "7990"^^xsd:decimal ;
+    agro:moneda "CLP" ;
+    agro:estado "activo" ;
+    agro:producidoEn planta:SanVicenteTT ;
+    agro:contieneIngrediente ing:CarneCerdo ;
+    agro:tieneCertificacion cert:ISO9001, cert:HACCP ;
+    agro:disponibleEn [
+        a agro:Region ;
+        agro:pais "Chile" ;
+        agro:nombreRegion "Todas las regiones"
+    ] ;
+    agro:valorNutricional [
+        a agro:InformacionNutricional ;
+        agro:porcionReferencia "100"^^xsd:decimal ;
+        agro:unidadPorcion "gramos" ;
+        agro:calorias "290"^^xsd:decimal ;
+        agro:proteinas "18"^^xsd:decimal ;
+        agro:grasas "24"^^xsd:decimal ;
+        agro:carbohidratos "0"^^xsd:decimal ;
+        agro:sodio "68"^^xsd:decimal
+    ] .
+
+# ========== PRODUCTOS SUPER SALMÓN ==========
+prod:SuperSalmon_Filete a agro:ProductoAlimenticio ;
+    rdfs:label "Filete de Salmón Super Salmón"@es ;
+    agro:perteneceAMarca marca:SuperSalmon ;
+    agro:tieneCategoria cat:Salmones ;
+    agro:codigoSKU "SS-001" ;
+    agro:peso "400"^^xsd:decimal ;
+    agro:unidadPeso "gramos" ;
+    agro:precio "8990"^^xsd:decimal ;
+    agro:moneda "CLP" ;
+    agro:estado "activo" ;
+    agro:producidoEn planta:PuertoMontt ;
+    agro:contieneIngrediente ing:SalmonAtlantico ;
+    agro:tieneCertificacion cert:ISO9001, cert:HACCP, cert:BRC ;
+    agro:disponibleEn [
+        a agro:Region ;
+        agro:pais "Chile" ;
+        agro:nombreRegion "Todas las regiones"
+    ] ;
+    agro:valorNutricional [
+        a agro:InformacionNutricional ;
+        agro:porcionReferencia "100"^^xsd:decimal ;
+        agro:unidadPorcion "gramos" ;
+        agro:calorias "206"^^xsd:decimal ;
+        agro:proteinas "22"^^xsd:decimal ;
+        agro:grasas "13"^^xsd:decimal ;
+        agro:carbohidratos "0"^^xsd:decimal ;
+        agro:sodio "59"^^xsd:decimal ;
+        agro:omega3 "2.3"^^xsd:decimal
+    ] .
+
+# ========== PRODUCTOS SOPRAVAL ==========
+prod:Sopraval_Vienesas a agro:ProductoAlimenticio ;
+    rdfs:label "Vienesas Sopraval"@es ;
+    agro:perteneceAMarca marca:Sopraval ;
+    agro:tieneCategoria cat:Cecinas ;
+    agro:codigoSKU "SV-001" ;
+    agro:peso "250"^^xsd:decimal ;
+    agro:unidadPeso "gramos" ;
+    agro:precio "1990"^^xsd:decimal ;
+    agro:moneda "CLP" ;
+    agro:estado "activo" ;
+    agro:producidoEn planta:Colbun ;
+    agro:contieneIngrediente ing:CarneCerdo, ing:PolloFresco, ing:Sal, ing:Especias ;
+    agro:tieneCertificacion cert:ISO9001, cert:HACCP ;
+    agro:disponibleEn [
+        a agro:Region ;
+        agro:pais "Chile" ;
+        agro:nombreRegion "Todas las regiones"
+    ] ;
+    agro:valorNutricional [
+        a agro:InformacionNutricional ;
+        agro:porcionReferencia "100"^^xsd:decimal ;
+        agro:unidadPorcion "gramos" ;
+        agro:calorias "280"^^xsd:decimal ;
+        agro:proteinas "12"^^xsd:decimal ;
+        agro:grasas "25"^^xsd:decimal ;
+        agro:carbohidratos "2"^^xsd:decimal ;
+        agro:sodio "850"^^xsd:decimal
+    ] .
+
+# ========== PRODUCTOS CALAF ==========
+prod:Calaf_Jamon a agro:ProductoAlimenticio ;
+    rdfs:label "Jamón Calaf"@es ;
+    agro:perteneceAMarca marca:Calaf ;
+    agro:tieneCategoria cat:Cecinas ;
+    agro:codigoSKU "CF-001" ;
+    agro:peso "200"^^xsd:decimal ;
+    agro:unidadPeso "gramos" ;
+    agro:precio "3490"^^xsd:decimal ;
+    agro:moneda "CLP" ;
+    agro:estado "activo" ;
+    agro:producidoEn planta:Colbun ;
+    agro:contieneIngrediente ing:CarneCerdo, ing:Sal ;
+    agro:tieneCertificacion cert:ISO9001, cert:HACCP ;
+    agro:disponibleEn [
+        a agro:Region ;
+        agro:pais "Chile" ;
+        agro:nombreRegion "Todas las regiones"
+    ] ;
+    agro:valorNutricional [
+        a agro:InformacionNutricional ;
+        agro:porcionReferencia "100"^^xsd:decimal ;
+        agro:unidadPorcion "gramos" ;
+        agro:calorias "145"^^xsd:decimal ;
+        agro:proteinas "18"^^xsd:decimal ;
+        agro:grasas "7.5"^^xsd:decimal ;
+        agro:carbohidratos "1.5"^^xsd:decimal ;
+        agro:sodio "920"^^xsd:decimal
+    ] .
